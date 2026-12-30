@@ -2,7 +2,7 @@
 (() => {
   const { CONFIG, T, Viva, sat, salta, calmo } = BZ, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)], raiz = document.documentElement;
 
-  /* ---------- eventos: ficam só na página. Quem for medir escuta "brutoz:evento" ou lê window.brutozEventos ---------- */
+  /* ---------- eventos da página. O clique de compra vai também para o pixel da Meta. Quem for medir mais escuta "brutoz:evento" ou lê window.brutozEventos ---------- */
   const fila = (window.brutozEventos = []), evento = (nome, dados = {}) => { const e = { nome, quando: Date.now(), ...dados }; fila.push(e); dispatchEvent(new CustomEvent("brutoz:evento", { detail: e })); };
   BZ.evento = evento; evento("ver_pagina");
 
@@ -10,7 +10,7 @@
   const guarda = (() => { let g = {}; try { g = JSON.parse(sessionStorage.getItem("bz-origem") || "{}"); } catch {} const q = new URLSearchParams(location.search); let n = {}; CONFIG.levar.forEach((k) => q.get(k) && (n[k] = q.get(k))); if (Object.keys(n).length) { g = n; try { sessionStorage.setItem("bz-origem", JSON.stringify(g)); } catch {} } return g; })();
   let url = null; try { const u = new URL(CONFIG.checkout); if (u.protocol === "https:") { for (const k in guarda) u.searchParams.set(k, guarda[k]); url = u.href; } } catch {}
   $$("[data-comprar]").forEach((b) => { const onde = b.dataset.comprar, leva = onde !== "topo" || url; if (url) b.href = url;
-    b.addEventListener("click", (e) => { evento("clicar_comprar", { onde }); if (url) evento("sair_para_checkout", { onde }); else if (leva) { e.preventDefault(); aviso("O link de pagamento ainda não foi configurado."); } }); });
+    b.addEventListener("click", (e) => { evento("clicar_comprar", { onde }); if (url) { evento("sair_para_checkout", { onde }); if (window.fbq) fbq("trackCustom", "CliqueComprar", { onde }); } else if (leva) { e.preventDefault(); aviso("O link de pagamento ainda não foi configurado."); } }); });
   let av; function aviso(s) { if (!av) { av = document.createElement("p"); av.className = "aviso"; av.setAttribute("role", "status"); document.body.append(av); } av.textContent = s; av.classList.add("vivo"); clearTimeout(av.h); av.h = setTimeout(() => av.classList.remove("vivo"), 3200); }
 
   /* ---------- foto autorizada, se houver ---------- */

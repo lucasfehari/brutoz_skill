@@ -13,8 +13,24 @@
 <link rel="preload" href="fontes/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 <script defer src="js/config.js"></script><script defer src="js/movimento.js"></script><script defer src="js/personagem.js"></script><script defer src="js/pagina.js"></script>
+<!-- Pixel da Meta. Não roda em teste local -->
+<script>
+if(!/^(localhost|127\.0\.0\.1|)$/.test(location.hostname)){
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1220168640694601');
+fbq('track', 'PageView');
+}
+</script>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1220168640694601&amp;ev=PageView&amp;noscript=1"></noscript>
 <a class="pular" href="#conteudo">Ir para o conteúdo</a>
 <header class="topo">
   <a class="logo" href="#conteudo" aria-label="BRUTOZ, início"><img src="marca/horizontal-branco.svg" alt="BRUTOZ" width="616" height="118"></a>
@@ -118,7 +134,7 @@
 </section>
 
 </main>
-<footer><img src="marca/horizontal-branco.svg" alt="BRUTOZ" width="616" height="118" loading="lazy"><p>Motion design em estado bruto.</p><p class="mini">Suporte: <a href="mailto:timefehari@gmail.com">timefehari@gmail.com</a></p><p class="mini">Produto independente, criado por Lucas Fehari, sem vínculo com Anthropic ou OpenAI. Claude é marca da Anthropic. ChatGPT é marca da OpenAI. After Effects é marca da Adobe.</p></footer>
+<footer><img src="marca/horizontal-branco.svg" alt="BRUTOZ" width="616" height="118" loading="lazy"><p>Motion design em estado bruto.</p><p class="mini">Suporte: <a href="mailto:timefehari@gmail.com">timefehari@gmail.com</a></p><p class="mini">Produto independente, criado por Lucas Fehari, sem vínculo com Anthropic ou OpenAI. Claude é marca da Anthropic. ChatGPT é marca da OpenAI. After Effects é marca da Adobe.</p><p class="mini">Esta página usa o pixel da Meta para medir visitas e anúncios.</p></footer>
 <div class="fixo" aria-hidden="true" inert><a class="botao" data-comprar="fixo" href="#oferta"><span>Quero o Brutoz por R$ 27</span><svg class="seta" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></div>
 <dialog class="convite" aria-labelledby="t-convite"><div class="folha" tabindex="-1" autofocus>
   <div class="cara" aria-hidden="true"><svg viewBox="-16.800 -16.800 153.600 153.600"><path fill="#05070d" stroke="#0b3fd6" stroke-width=".8" d="M8 50.3A34 34 0 0 1 38.1 16.53L78.56 11.86A30 30 0 0 1 112 41.66L112 74A38 38 0 0 1 74 112L46 112A38 38 0 0 1 8 74Z"/><path fill="#fff" d="M21.88 48.33A4 4 0 0 1 27.08 43.98L55.34 53.16A4 4 0 0 1 57.15 59.55L41.36 78.21A6 6 0 0 1 35.43 80.18L32.04 79.39A9 9 0 0 1 25.15 71.86ZM93.78 43.78A4 4 0 0 1 100.5 46.48L101.7 66.84A10 10 0 0 1 97.96 75.23L94.39 78.09A8 8 0 0 1 88.94 79.83L66.36 78.53A4 4 0 0 1 63.87 71.61Z"/></svg></div>
