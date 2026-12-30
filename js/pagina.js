@@ -85,6 +85,12 @@
     let visto = false; new IntersectionObserver(([e]) => { visto = e.intersectionRatio > 0.35; if (!visto) v.pause(); else if (mudoAuto && !calmo.matches ) toca(v); }, { threshold: [0, 0.36] }).observe(v);
   }
 
+  /* ---------- como instalar: toca com som quando a pessoa pede ---------- */
+  { const v = $('[data-video="instala"]'), bt = $("[data-instala]"), rot = $("span", bt), para = () => v.pause(); perto.observe(v);
+    const mostra = () => { const on = !v.paused; bt.setAttribute("aria-pressed", on); rot.textContent = on ? "Pausar" : "Ver como instala"; }; ["play", "pause", "ended"].forEach((n) => v.addEventListener(n, mostra)); v.addEventListener("ended", () => evento("concluir_demonstracao", { qual: "instala" }));
+    const alterna = () => { if (!v.paused) return para(); BZ.soUm(para); carrega(v); toca(v); evento("tocar_demonstracao", { qual: "instala" }); }; bt.addEventListener("click", alterna); v.addEventListener("click", alterna);
+    new IntersectionObserver(([e]) => { if (!e.isIntersecting) para(); }).observe(v); }
+
   /* ---------- galeria: o do centro toca e vem para a frente ---------- */
   { const tr = $(".trilho"), ps = $$(".peca", tr); let ativo = -1, na = false; const vs = ps.map((p) => $("video", p)), bs = ps.map((p) => $("[data-som-peca]", p));
     // som original de cada vídeo: só com toque, um por vez, e cala ao trocar de vídeo ou sair da tela
