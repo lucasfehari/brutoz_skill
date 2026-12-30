@@ -29,8 +29,11 @@
   BZ.carrega = carrega; const toca = (v) => v.play().catch(() => {}); BZ.toca = toca;
   const perto = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { carrega(e.target); perto.unobserve(e.target); } }), { rootMargin: "300px" });
   const dentro = new IntersectionObserver((l) => l.forEach(({ target: v, intersectionRatio: r }) => { if (r > 0.35 && !calmo.matches) toca(v); else v.pause(); }), { threshold: [0, 0.36] });
-  const heroi = $('[data-video="hero"]'); const liga = () => { perto.observe(heroi); dentro.observe(heroi); }; if (document.readyState === "complete") liga(); else addEventListener("load", liga);
-  if (calmo.matches) heroi.controls = true;
+  const heroi = $('[data-video="hero"]'); let heroiNaTela = true;
+  // o da abertura já nasce rodando. Se o celular segurar (economia de bateria), tenta de novo quando dá e no primeiro toque
+  if (calmo.matches) { heroi.autoplay = false; heroi.pause(); heroi.controls = true; }
+  else { heroi.muted = true; const roda = () => { if (heroiNaTela && !document.hidden && heroi.paused) toca(heroi); }; roda(); heroi.addEventListener("canplay", roda); addEventListener("pageshow", roda); document.addEventListener("visibilitychange", roda); ["touchend", "click", "scroll"].forEach((n) => addEventListener(n, roda, { passive: true }));
+    new IntersectionObserver(([e]) => { heroiNaTela = e.isIntersecting; if (heroiNaTela) roda(); else heroi.pause(); }).observe(heroi); }
 
   /* ---------- personagem ---------- */
   const nasce = (cx, primeiro) => { const cv = $("canvas", cx), p = BZ.personagem(cv, { reserva: $("svg", cx) }); if (!p) { cv.remove(); return; }
@@ -44,7 +47,7 @@
 
   /* ---------- rolagem: palavra gigante e vídeo que chega de frente. Só lê a rolagem, nunca a prende ---------- */
   const gig = $(".gigante"), mostra = $(".mostra"); let pede = 0; const vCel = matchMedia("(max-width: 759px)");
-  const rola = () => { pede = 0; if (calmo.matches) return; const y = scrollY, H = innerHeight; if (y < H * 2.2) { const u = sat(y / (H * 0.9)); gig.style.setProperty("--anda", ((vCel.matches ? 36 : 4) * (0.5 - u)).toFixed(2)); const r = mostra.getBoundingClientRect(), c = BZ.suave(sat((r.top - H * 0.32) / (H * 0.6))); mostra.style.setProperty("--rx", (c * T.camera.inclina).toFixed(2) + "deg"); mostra.style.setProperty("--es", (1 - (1 - T.camera.longe) * c).toFixed(4)); } (BZ.aoRolar || []).forEach((f) => f()); };
+  const rola = () => { pede = 0; if (calmo.matches) return; const y = scrollY, H = innerHeight; if (y < H * 2.2) { const u = sat(y / (H * 0.9)); gig.style.setProperty("--anda", ((vCel.matches ? 36 : 4) * (0.5 - u)).toFixed(2)); if (!vCel.matches) { const r = mostra.getBoundingClientRect(), c = BZ.suave(sat((r.top - H * 0.32) / (H * 0.6))); mostra.style.setProperty("--rx", (c * T.camera.inclina).toFixed(2) + "deg"); mostra.style.setProperty("--es", (1 - (1 - T.camera.longe) * c).toFixed(4)); } } (BZ.aoRolar || []).forEach((f) => f()); };
   const pedeRola = () => { if (!pede) pede = requestAnimationFrame(rola); }; addEventListener("scroll", pedeRola, { passive: true }); addEventListener("resize", pedeRola); rola();
 
   /* ---------- som: três faixas de verdade, presas ao vídeo ---------- */

@@ -46,6 +46,14 @@ figcaption { color: var(--cinza); font-size: 13px; text-align: center; margin-to
   h1 { font-size: clamp(74px, 8vw, 124px); } h1 > span { white-space: nowrap; } .logo img { height: 32px; }
   .palco { margin-top: 8px; } .gigante { width: 104vw; } .bicho { width: clamp(270px, 25vw, 430px); } .mostra { margin-top: clamp(-96px, -5.500vw, -50px); width: calc(100% - 2 * var(--margem)); }
 }
+/* celular: o vídeo vem logo abaixo do título, na primeira tela */
+@media (max-width: 759px) {
+  .abertura { display: flex; flex-direction: column; align-items: center; isolation: isolate; text-align: center; padding-top: 84px; } .chamada, .palco { display: contents; }
+  .chamada > .rotulo { order: 1; margin-bottom: 10px; } .abertura h1 { order: 2; padding: 0 var(--margem); } .mostra { order: 3; margin-top: 18px; perspective: none; } .mostra video { transform: none; box-shadow: 0 0 0 1px rgba(150,175,255,.22), 0 24px 60px -20px rgba(0,59,255,.55); } .mostra figcaption { margin-top: 10px; font-size: 12px; }
+  .chamada .botao { order: 4; margin-top: 16px; z-index: 4; } .chamada .mini { order: 5; } .apoio { order: 6; padding: 0 var(--margem); margin-top: 26px; } .autor { order: 7; } .chamada .requer { order: 8; padding: 0 var(--margem); }
+  .luz { top: 560px; } .gigante { order: 9; margin: 56px -100vw 0; } .bicho { --b: clamp(214px, 58vw, 250px); }
+  .abertura .bicho { order: 10; align-self: center; margin-top: calc(-20.4vw - var(--b) / 2); }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 
 /* ---------- seções ---------- */
