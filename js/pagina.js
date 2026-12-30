@@ -110,6 +110,14 @@
     // Mostra o caminho uma vez, sozinho. Tocou, a pessoa manda.
     new IntersectionObserver(([e], o) => { if (!e.isIntersecting || calmo.matches) return; o.disconnect(); [1, 2].forEach((n) => setTimeout(() => !mao && vai(n), n * 2600)); }, { threshold: 0.6 }).observe(j); }
 
+  /* ---------- convite: abre uma vez por dia, nunca por cima da oferta, de um som ou de quem já foi comprar ---------- */
+  { const d = $(".convite"), CH = "bz-convite", viu = () => { try { return Date.now() - +localStorage.getItem(CH) < 864e5; } catch { return false; } }, marca = () => { try { localStorage.setItem(CH, Date.now()); } catch {} };
+    let naOferta = false, foi = false; new IntersectionObserver(([e]) => (naOferta = e.isIntersecting)).observe($("#oferta")); $$("[data-comprar]").forEach((b) => b.addEventListener("click", () => { foi = true; marca(); if (d.open) d.close(); }));
+    const ocupado = () => naOferta || document.hidden || $$("video").some((v) => !v.paused && !v.muted) || $('[data-toca][aria-pressed="true"]');
+    const abre = () => { if (foi || d.open) return; if (ocupado()) return setTimeout(abre, 2500); marca(); d.showModal(); evento("abrir_convite"); };
+    $$("[data-fecha]", d).forEach((b) => b.addEventListener("click", () => d.close())); d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); d.addEventListener("close", () => evento("fechar_convite"));
+    if (CONFIG.convite > 0 && !viu()) setTimeout(abre, CONFIG.convite * 1000); }
+
   /* ---------- um som por vez ---------- */
   { let atual = null; BZ.soUm = (para) => { if (atual && atual !== para) atual(); atual = para; }; }
 

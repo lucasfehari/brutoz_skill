@@ -6,5 +6,6 @@ BZ.CONFIG = {
   instagram: "https://www.instagram.com/lucasfehari/",
   rosto: "midia/lucas-rosto.webp", // foto pequena da abertura
   somDosExemplos: true,         // false = os vídeos da galeria ficam mudos e o botão "Ouvir" some
+  convite: 15,                  // segundos até abrir a janela do bônus. 0 = não abre
   levar: ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "src", "sck"], // vão junto até o checkout
 };
